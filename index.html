@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canserbero - Discografía & Registro</title>
+<style>
+    :root {
+        --bg-principal: #0d0d0d;
+        --bg-tarjeta: #161616;
+        --bg-input: #1a1a1a;
+        --rojo-carmesi: #bd1616;
+        --rojo-hover: #e61c1c;
+        --texto-claro: #f0f0f0;
+        --texto-mutado: #999;
+        --borde: #262626;
+    }
+
+    body {
+        background-color: var(--bg-principal);
+        color: var(--texto-claro);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 40px 20px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .container {
+        max-width: 800px;
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        margin-bottom: 30px;
+        border-left: 5px solid var(--rojo-carmesi);
+        padding-left: 15px;
+    }
+
+    h2, h3 {
+        font-size: 1.4rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-top: 40px;
+        margin-bottom: 20px;
+    }
+
+    .bio-seccion {
+        display: flex;
+        gap: 25px;
+        background: var(--bg-tarjeta);
+        padding: 25px;
+        border-radius: 8px;
+        border: 1px solid var(--borde);
+        align-items: center;
+        margin-bottom: 40px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .artista-img {
+        width: 130px;
+        height: 160px;
+        object-fit: cover;
+        border-radius: 6px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+    }
+
+    .bio-texto p {
+        margin: 0 0 10px 0;
+        line-height: 1.6;
+    }
+
+    .bio-texto p:last-child {
+        margin-bottom: 0;
+    }
+
+    .album-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+        gap: 20px;
+    }
+
+    .album-tarjeta {
+        background: var(--bg-tarjeta);
+        border: 1px solid var(--borde);
+        border-radius: 8px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .album-tarjeta:hover {
+        transform: translateY(-4px);
+        border-color: var(--rojo-carmesi);
+    }
+
+    .album-img-contenedor {
+        position: relative;
+        width: 100%;
+        padding-top: 100%;
+    }
+
+    .album-img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .album-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(189, 22, 22, 0.9);
+        color: white;
+        padding: 4px 10px;
+        font-size: 0.8rem;
+        font-weight: bold;
+        border-radius: 4px;
+        z-index: 1;
+    }
+
+    .album-info {
+        padding: 15px;
+        flex-grow: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .album-titulo {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .album-detalles {
+        font-size: 0.85rem;
+        color: var(--texto-mutado);
+        line-height: 1.4;
+    }
+
+    .contenedor-agregar {
+        background: var(--bg-tarjeta);
+        border: 1px solid var(--borde);
+        padding: 30px;
+        border-radius: 8px;
+        margin-top: 40px;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    }
+
+    .form-grupo {
+        margin-bottom: 20px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--texto-mutado);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    input[type="text"], select {
+        background: var(--bg-input);
+        color: var(--texto-claro);
+        border: 1px solid var(--borde);
+        padding: 12px 15px;
+        width: 100%;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-family: inherit;
+        font-size: 0.95rem;
+        transition: border-color 0.2s ease;
+    }
+
+    input[type="text"]:focus, select:focus {
+        outline: none;
+        border-color: var(--rojo-carmesi);
+    }
+
+    button {
+        background: var(--rojo-carmesi);
+        color: white;
+        border: none;
+        padding: 14px;
+        width: 100%;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: background 0.2s ease;
+    }
+
+    button:hover {
+        background: var(--rojo-hover);
+    }
+
+    .registro-item {
+        border-left: 4px solid var(--rojo-carmesi);
+        padding: 12px 15px;
+        margin-top: 12px;
+        background: var(--bg-input);
+        border-radius: 0 6px 6px 0;
+        font-size: 0.9rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        animation: fadeIn 0.3s ease;
+    }
+
+    
+    .link-consola {
+        display: block;
+        text-align: center;
+        margin-top: 25px;
+        font-size: 0.8rem;
+        color: var(--texto-mutado);
+        text-decoration: none;
+        transition: color 0.2s ease;
+    }
+
+    .link-consola:hover {
+        color: var(--rojo-hover);
+        text-decoration: underline;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(5px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+        .bio-seccion {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Tirone González</h1>
+    
+    <div class="bio-seccion">
+        <img class="artista-img" src="https://eldiario.com/wp-content/uploads/2023/01/Canserbero-3.jpg" alt="Canserbero">
+        <div class="bio-texto">
+            <p><strong>Canserbero</strong> (1988 – 2015) fue un icónico rapero, compositor y activista social venezolano, ampliamente considerado uno de los exponentes más importantes y significativos del rap lírico en habla hispana.</p>
+            <p>Su obra destaca por crudeza, composiciones poéticas complejas, profundo existencialismo y análisis meticuloso de la naturaleza humana.</p>
+        </div>
+    </div>
+
+    <h2>Álbumes de Estudio</h2>
+    <div class="album-grid">
+        <div class="album-tarjeta">
+            <div class="album-img-contenedor">
+                <span class="album-badge">ID: 1</span>
+                <img class="album-img" src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/f9/d6/62/f9d662ac-9699-0dd0-8421-3e3d5adae8a0/792278023989.png/1200x1200bf-60.jpg" alt="Vida">
+            </div>
+            <div class="album-info">
+                <div class="album-titulo">Vida (2010)</div>
+                <div class="album-detalles">
+                    Álbum debut enfocado en la conciencia social, el amor, la melancolía y la reflexión interna.<br><br>
+                    <strong>Destacan:</strong> Pensando en ti, Clima tropical, Ley de hielo.
+                </div>
+            </div>
+        </div>
+
+        <div class="album-tarjeta">
+            <div class="album-img-contenedor">
+                <span class="album-badge">ID: 2</span>
+                <img class="album-img" src="https://t2.genius.com/unsafe/600x600/https://images.genius.com/a76ed83f6d8e621b56711b9382a30d57.1000x1000x1.jpg" alt="Muerte">
+            </div>
+            <div class="album-info">
+                <div class="album-titulo">Muerte (2012)</div>
+                <div class="album-detalles">
+                    Obra cumbre cargada de tonalidades oscuras, venganza, el fin de la vida, ira y nihilismo crudo.<br><br>
+                    <strong>Destacan:</strong> Es épico, Jeremías 17:5, Maquiavélico.
+                </div>
+            </div>
+        </div>
+
+        <div class="album-tarjeta">
+            <div class="album-img-contenedor">
+                <span class="album-badge">ID: 3</span>
+                <img class="album-img" src="https://is1-ssl.mzstatic.com/image/thumb/Music126/v4/7c/44/d6/7c44d688-7ba9-f1de-f7aa-53336fa35cd3/0.jpg/1200x1200bf-60.jpg" alt="Apa & Can">
+            </div>
+            <div class="album-info">
+                <div class="album-titulo">Apa & Can (2013)</div>
+                <div class="album-detalles">
+                    Proyecto colaborativo de rap clásico e inteligente junto a su compatriota y colega Apache.<br><br>
+                    <strong>Destacan:</strong> Ready, Stop, La del estribo.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="contenedor-agregar">
+        <h3>Encuesta de Interacción</h3>
+        
+        <div class="form-grupo">
+            <label for="nombreUsuario">Nombre o Alias de la Persona:</label>
+            <input type="text" id="nombreUsuario" placeholder="Ej. Juan Pérez / Usuario01">
+        </div>
+
+        <div class="form-grupo">
+            <label for="albumInteres">1. Basado en el catálogo superior, ¿Cuál es tu propuesta visual preferida?</label>
+            <select id="albumInteres">
+                <option value="" disabled selected>Selecciona una opción...</option>
+                <option value="1">ID 1: Concepto Vida</option>
+                <option value="2">ID 2: Concepto Muerte</option>
+                <option value="3">ID 3: Concepto Apa & Can</option>
+            </select>
+        </div>
+
+        <div class="form-grupo">
+            <label for="conceptoArtista">2. ¿Qué adjetivo define mejor la estética y atmósfera mostrada?</label>
+            <input type="text" id="conceptoArtista" placeholder="Ej. Profundo, Impactante, Misterioso...">
+        </div>
+
+        <button id="btnInsertar">Insertar en Firebase Firestore</button>
+        
+        <div id="resultado"></div>
+
+       
+        <a class="link-consola" href="https://console.firebase.google.com/u/5/project/canserbero-eab4f/firestore/databases/-default-/data?hl=es-419" target="_blank">
+            ⚙️ Ver Consola de Cloud Firestore
+        </a>
+    </div>
+</div>
+
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-analytics.js";
+    import { getFirestore, collection, addDoc, getDocs, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyBikjAnySS1hcmuTEbHiubD42fG6Dh_S74",
+        authDomain: "canserbero-eab4f.firebaseapp.com",
+        projectId: "canserbero-eab4f",
+        storageBucket: "canserbero-eab4f.firebasestorage.app",
+        messagingSenderId: "547856965350",
+        appId: "1:547856965350:web:9e6f343d704461e855e527",
+        measurementId: "G-XJLE31JTYD"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+    const db = getFirestore(app);
+
+    const resultadoDiv = document.getElementById("resultado");
+    const btnInsertar = document.getElementById("btnInsertar");
+
+    async function actualizarConsolaVisual() {
+        resultadoDiv.innerHTML = "<p style='color: var(--texto-mutado); font-size:0.9rem;'>Cargando registros desde Firestore...</p>";
+        try {
+            const q = query(collection(db, "respuestas_encuesta"), orderBy("fecha", "desc"));
+            const querySnapshot = await getDocs(q);
+            resultadoDiv.innerHTML = "";
+            
+            let num = querySnapshot.size;
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                resultadoDiv.innerHTML += `
+                    <div class="registro-item">
+                        <span><strong>DOC #${num}</strong> | Usuario: <b>${data.nombre || 'Anónimo'}</b></span>
+                        <span style="color: var(--texto-mutado);">Álbum ID: ${data.portadaId} | "${data.impresion}"</span>
+                    </div>
+                `;
+                num--;
+            });
+        } catch (error) {
+            console.error("Error al leer datos: ", error);
+            resultadoDiv.innerHTML = "<p style='color: #ff4444;'>Error al sincronizar con la Base de Datos.</p>";
+        }
+    }
+
+    async function guardarRegistro() {
+        const inputNombre = document.getElementById("nombreUsuario");
+        const selectAlbum = document.getElementById("albumInteres");
+        const inputConcepto = document.getElementById("conceptoArtista");
+
+        const nombreVal = inputNombre.value.trim();
+        const idAlbum = selectAlbum.value;
+        const textoConcepto = inputConcepto.value.trim();
+        
+        if(!nombreVal || !idAlbum || !textoConcepto) {
+            alert("Por favor, llena todos los campos antes de enviar.");
+            return;
+        }
+
+        btnInsertar.disabled = true;
+        btnInsertar.textContent = "Insertando...";
+        
+        try {
+            await addDoc(collection(db, "respuestas_encuesta"), {
+                nombre: nombreVal,
+                portadaId: idAlbum,
+                impresion: textoConcepto,
+                fecha: serverTimestamp()
+            });
+            
+            inputNombre.value = "";
+            selectAlbum.selectedIndex = 0;
+            inputConcepto.value = "";
+            
+            await actualizarConsolaVisual();
+        } catch (e) {
+            console.error("Error al añadir el documento: ", e);
+            alert("Hubo un error al guardar en la base de datos.");
+        } finally {
+            btnInsertar.disabled = false;
+            btnInsertar.textContent = "Insertar en Firebase Firestore";
+        }
+    }
+
+    btnInsertar.addEventListener("click", guardarRegistro);
+    actualizarConsolaVisual();
+</script>
+
+</body>
+</html>
